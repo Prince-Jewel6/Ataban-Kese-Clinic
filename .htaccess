@@ -1,0 +1,22 @@
+# Only the public/ directory is intended to be reachable from the web.
+# With Apache + mod_rewrite the project root redirects to public/ and every
+# other directory (app code, config, database, storage, logs) is blocked.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [R=302,L]
+    RewriteRule ^(?!public/).*$ - [F,L]
+</IfModule>
+
+# Fallback protection if mod_rewrite is unavailable.
+<FilesMatch "(^\.|\.(sql|log|md|json|lock|ini|yml|yaml)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

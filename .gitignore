@@ -1,0 +1,8 @@
+/config/config.php
+/vendor/
+/storage/logs/*
+/storage/receipts/*
+/database/backups/*
+.env
+.DS_Store
+Thumbs.db
